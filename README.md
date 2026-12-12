@@ -1,5 +1,8 @@
 # Friend recommendation on Last.fm Asia
 
+Live demo: https://huggingface.co/spaces/elsayedelmandoh/friend-recommender — a placeholder page for now; nothing runs there yet.
+
+
 A working friend recommender built from the two papers in this folder. It trains on a
 public social network, ranks candidate friends for every user, and reports top-k quality
 on friendships the model never saw. The training script is seeded, so the numbers in

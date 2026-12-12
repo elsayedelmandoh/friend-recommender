@@ -1,8 +1,5 @@
 # Friend recommendation on Last.fm Asia
 
-Live demo: https://huggingface.co/spaces/elsayedelmandoh/friend-recommender — a placeholder page for now; nothing runs there yet.
-
-
 A working friend recommender built from the two papers in this folder. It trains on a
 public social network, ranks candidate friends for every user, and reports top-k quality
 on friendships the model never saw. The training script is seeded, so the numbers in
@@ -20,6 +17,7 @@ on friendships the model never saw. The training script is seeded, so the number
 - [Demo](#demo)
 - [Project structure](#project-structure)
 - [Contributing](#contributing)
+- [Licence](#licence)
 - [Author](#author)
 
 ## Overview
@@ -95,8 +93,8 @@ dataset and the measurements are this repository's own. See
 ## Setup
 
 ```bash
-git clone https://github.com/elsayedelmandoh/recommender-systems-reading-list.git
-cd recommender-systems-reading-list
+git clone https://github.com/elsayedelmandoh/friend-recommender.git
+cd friend-recommender
 
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -158,7 +156,8 @@ pytest            # or: uv run pytest
 
 Run: `python -m src.train --seed 42`, 20,147 training friendships, 2,583 validation
 friendships, 5,076 held-out test friendships, 3,822 users with at least one held-out
-friendship. Each of those users is ranked against all 7,624 users in the network, minus
+friendship. Rerun from a fresh clone after `scripts/download_data.py`, this run reproduces
+the Recall@10 column exactly, hybrid included at 0.279 with alpha 0.6. Each of those users is ranked against all 7,624 users in the network, minus
 the friends they already had. Full run log and per-k detail:
 [docs/RESULTS.md](docs/RESULTS.md).
 
@@ -212,6 +211,11 @@ number is used or claimed here.
 run with its metrics, the top 8 friend suggestions for user 29, and an ALS training run.
 No narration or captions; the video shows the commands and their output as they happen.
 
+There is no hosted demo. The
+[project page on Hugging Face](https://huggingface.co/spaces/elsayedelmandoh/friend-recommender)
+is a static overview of this repository, not a running recommender; the commands under
+[Usage](#usage) are how you run it.
+
 ## Project structure
 
 ```
@@ -240,6 +244,15 @@ No narration or captions; the video shows the commands and their output as they 
 Issues and pull requests are welcome. Run `pytest` before opening a pull request, and
 keep new models behind the `fit` / `score_batch` interface so they can be compared on
 the same split.
+
+## Licence
+
+This repository is MIT licensed; see [LICENSE](LICENSE).
+
+The two PDFs in `Recommendation System/` are the publishers' files of the papers this
+project follows, kept here as references. The MIT licence above covers this repository's
+code, data outputs and documentation, not those two papers; check the publishers' terms
+before reusing them.
 
 ## Author
 

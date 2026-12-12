@@ -16,7 +16,6 @@ on friendships the model never saw. The training script is seeded, so the number
 - [Results](#results)
 - [Demo](#demo)
 - [Project structure](#project-structure)
-- [Sources](#sources)
 - [Contributing](#contributing)
 - [Author](#author)
 
@@ -26,9 +25,11 @@ The two papers describe friend recommendation from user profile data instead of 
 "you share a mutual friend" rule that social networks use. This repository turns that
 description into code and measures it.
 
-- **Data:** the Last.fm Asia graph from SNAP (Rozemberczki & Sarkar, 2020): 7,624 users
-  from Asian countries, 27,806 mutual-follow friendships, and the artists each user
-  liked (7,842 distinct artists, median 400 per user).
+- **Data:** the [LastFM Asia Social Network](https://snap.stanford.edu/data/feather-lastfm-social.html)
+  graph from SNAP, published with Rozemberczki & Sarkar's
+  [Characteristic Functions on Graphs](https://arxiv.org/abs/2005.07959) (CIKM 2020):
+  7,624 users from Asian countries, 27,806 mutual-follow friendships, and the artists
+  each user liked (7,842 distinct artists, median 400 per user).
 - **Task:** for a user, rank everyone they are not already friends with. Friendships
   held out of training are the ground truth.
 - **Models:** popularity, Jaccard similarity, cosine KNN, KNN collaborative filtering,
@@ -41,8 +42,8 @@ description into code and measures it.
 
 | Paper | File | What it proposes |
 | --- | --- | --- |
-| Shaikh & Khanna, *Recommending Friends on Social Network with Artificial Intelligence Approach*, IJSR 4(12), 2015 | `Recommendation System/NOV152104.pdf` | Discover a user's "lifestyle" from their posts, comments and profile, then compare users with a Jaccard-based similarity and recommend the highest scoring candidates |
-| Dawada & Swarndeep, *Friend Recommendation System using Machine Learning Algorithms: A Survey Paper*, IRJET 7(12), 2020 | `Recommendation System/IRJET-V7I12113.pdf` | A six-stage pipeline: dataset, preprocessing, collaborative filtering, K-means clustering, KNN, ranked prediction |
+| [Shaikh & Khanna, *Recommending Friends on Social Network with Artificial Intelligence Approach*](https://www.ijsr.net/archive/v4i12/NOV152104.pdf), IJSR 4(12), 2015 | `Recommendation System/NOV152104.pdf` | Discover a user's "lifestyle" from their posts, comments and profile, then compare users with a Jaccard-based similarity and recommend the highest scoring candidates |
+| [Dawada & Swarndeep, *Friend Recommendation System using Machine Learning Algorithms: A Survey Paper*](https://www.irjet.net/archives/V7/i12/IRJET-V7I12113.pdf), IRJET 7(12), 2020 | `Recommendation System/IRJET-V7I12113.pdf` | A six-stage pipeline: dataset, preprocessing, collaborative filtering, K-means clustering, KNN, ranked prediction |
 
 `info.txt` keeps the reading and data list collected while planning the project
 (Facebook recommendation case study, Kaggle recruiting data, a books dataset, Python
@@ -58,9 +59,10 @@ dataset and the measurements are this repository's own. See
 1. **Preprocessing** - liked artists become a sparse user x artist matrix; edges are
    split 70/10/20 into train, validation and test friendships, with at least one
    training friend kept for every user.
-2. **Collaborative filtering** - implicit ALS factorises the training friendship graph
-   (32 factors, confidence 10, 15 iterations) and scores a candidate by the dot product
-   of the two users' factors.
+2. **Collaborative filtering** - implicit ALS, as in
+   [Hu, Koren & Volinsky (2008)](https://yifanhu.net/PUB/cf.pdf), factorises the
+   training friendship graph (32 factors, confidence 10, 15 iterations) and scores a
+   candidate by the dot product of the two users' factors.
 3. **Profile similarity** - Jaccard over raw artist sets, and cosine over TF-IDF
    weighted artist sets. IDF matters because everyone likes a few thousand artists in
    common; a rare shared artist is the informative one.
@@ -99,8 +101,11 @@ pip install -r requirements.txt
 python scripts/download_data.py          # downloads Last.fm Asia into data/lastfm_asia
 ```
 
-The dataset is public (https://snap.stanford.edu/data/lastfm_asia.html) and is not
-committed; `data/` is ignored by git.
+The dataset is public: the
+[LastFM Asia Social Network page](https://snap.stanford.edu/data/feather-lastfm-social.html)
+on SNAP, collected by the
+[FEATHER reference implementation](https://github.com/benedekrozemberczki/FEATHER).
+It is not committed; `data/` is ignored by git.
 
 ## Usage
 
@@ -226,19 +231,6 @@ No narration or captions; the video shows the commands and their output as they 
     ├── images/                  # result figures
     └── media/                   # demo.mp4 and its poster frame
 ```
-
-## Sources
-
-Dataset and papers this project is built on:
-
-| Source | Link |
-| --- | --- |
-| LastFM Asia Social Network dataset page (SNAP, Stanford) | https://snap.stanford.edu/data/feather-lastfm-social.html |
-| Rozemberczki & Sarkar, *Characteristic Functions on Graphs: Birds of a Feather* (CIKM 2020), the paper that published this dataset | https://arxiv.org/abs/2005.07959 |
-| Shaikh & Khanna, *Recommending Friends on Social Network with Artificial Intelligence Approach* (IJSR 2015), also in `Recommendation System/NOV152104.pdf` | https://www.ijsr.net/archive/v4i12/NOV152104.pdf |
-| Dawada & Swarndeep, *Friend Recommendation System using Machine Learning Algorithms: A Survey Paper* (IRJET 2020), also in `Recommendation System/IRJET-V7I12113.pdf` | https://www.irjet.net/archives/V7/i12/IRJET-V7I12113.pdf |
-| Hu, Koren & Volinsky, *Collaborative Filtering for Implicit Feedback Datasets* (ICDM 2008), the ALS model in `src/models.py` | https://yifanhu.net/PUB/cf.pdf |
-| FEATHER reference implementation, the code that collected the dataset | https://github.com/benedekrozemberczki/FEATHER |
 
 ## Contributing
 

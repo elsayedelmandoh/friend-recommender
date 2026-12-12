@@ -1,4 +1,4 @@
-# mommy
+# Recommender systems reading list
 
 Working folder for a recommendation-system project: the reference papers and the links collected while planning it.
 

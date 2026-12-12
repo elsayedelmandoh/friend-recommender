@@ -211,10 +211,7 @@ number is used or claimed here.
 run with its metrics, the top 8 friend suggestions for user 29, and an ALS training run.
 No narration or captions; the video shows the commands and their output as they happen.
 
-There is no hosted demo. The
-[project page on Hugging Face](https://huggingface.co/spaces/elsayedelmandoh/friend-recommender)
-is a static overview of this repository, not a running recommender; the commands under
-[Usage](#usage) are how you run it.
+There is no hosted demo: the commands under [Usage](#usage) are how you run it.
 
 ## Project structure
 

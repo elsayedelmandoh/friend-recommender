@@ -14,6 +14,7 @@ on friendships the model never saw. The training script is seeded, so the number
 - [Setup](#setup)
 - [Usage](#usage)
 - [Results](#results)
+- [Demo](#demo)
 - [Project structure](#project-structure)
 - [Sources](#sources)
 - [Contributing](#contributing)
@@ -195,6 +196,14 @@ this repository. The two papers report no metric this repository can reproduce: 
 accuracy from the work it reviews, on its own dataset, for a different metric. Neither
 number is used or claimed here.
 
+## Demo
+
+[![The recommender running: tests, a training run, recommendations for one user](docs/media/demo-poster.png)](docs/media/demo.mp4)
+
+26 seconds of the project running in a terminal: the test suite, a two-model training
+run with its metrics, the top 8 friend suggestions for user 29, and an ALS training run.
+No narration or captions; the video shows the commands and their output as they happen.
+
 ## Project structure
 
 ```
@@ -214,7 +223,8 @@ number is used or claimed here.
 └── docs/
     ├── METHOD.md                # papers to code, stage by stage
     ├── RESULTS.md               # run log, full metric tables, findings
-    └── images/                  # result figures
+    ├── images/                  # result figures
+    └── media/                   # demo.mp4 and its poster frame
 ```
 
 ## Sources

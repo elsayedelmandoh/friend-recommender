@@ -207,6 +207,8 @@ number is used or claimed here.
 
 [![The recommender running: tests, a training run, recommendations for one user](docs/media/demo-poster.png)](docs/media/demo.mp4)
 
+Also on YouTube: [friend-recommender — Friend recommendation demo](https://youtu.be/jlmyk9IbHvI).
+
 26 seconds of the project running in a terminal: the test suite, a two-model training
 run with its metrics, the top 8 friend suggestions for user 29, and an ALS training run.
 No narration or captions; the video shows the commands and their output as they happen.

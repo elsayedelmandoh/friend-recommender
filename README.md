@@ -215,6 +215,8 @@ No narration or captions; the video shows the commands and their output as they 
 
 There is no hosted demo: the commands under [Usage](#usage) are how you run it.
 
+Kaggle notebook: [friend_recommender_lastfm](https://www.kaggle.com/code/elsayedelmandoh/friend-recommender-lastfm) - the recommender run end to end on Kaggle.
+
 ## Project structure
 
 ```
